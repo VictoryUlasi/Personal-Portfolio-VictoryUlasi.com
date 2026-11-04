@@ -211,6 +211,10 @@ body {
   justify-content: center;
   align-items: center;
   gap: 3rem;
+  height: auto;
+  min-height: 100vh;
+  padding: 3rem 0;
+  box-sizing: border-box;
 }
 
 .section-2 .sectionFilling {
@@ -564,6 +568,14 @@ body {
   margin: 0;
   font-size: clamp(0.8rem, 2vw, 20pt);
   font-weight: 200;
+}
+
+.sectionFilling p {
+  margin: 0 0 1em;
+}
+
+.sectionFilling p:last-child {
+  margin-bottom: 0;
 }
 
 /* ─── Mobile Breakpoint ─────────────────────────────────── */
