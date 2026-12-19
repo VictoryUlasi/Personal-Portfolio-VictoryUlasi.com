@@ -29,13 +29,20 @@ body {
   color: white;
   overflow-x: hidden;
   overscroll-behavior-x: none;
+}
 
-  /* Fixed background image — stays in place while scrolling */
-  background-image: url(../images/background_image.webp);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
+/* Fixed background image, blurred once on its own layer. The page sections
+   used to blur it with backdrop-filter, which the browser redid on every
+   scroll frame and made scrolling stutter. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(../images/background_image.webp) center / cover no-repeat;
+  filter: blur(5px);
+  transform: scale(1.04); /* hides the soft edge the blur leaves */
+  pointer-events: none;
 }
 
 /* ─── Sections ──────────────────────────────────────────── */
@@ -49,7 +56,6 @@ body {
   height: 100vh;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(5px);
 }
 
 /* ─── Section 1: Hero ───────────────────────────────────── */
@@ -210,31 +216,219 @@ body {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
+  gap: clamp(2.5rem, 5vw, 5rem);
   height: auto;
   min-height: 100vh;
   padding: 3rem 0;
   box-sizing: border-box;
 }
 
-.section-2 .sectionFilling {
-  padding: 2rem;
-}
-
+/* Text column: one big lead line, a short paragraph, then scannable
+   "Right now" + hobby rows. (No hover effect: text shouldn't move while
+   someone is reading it.) */
 .about-me {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 50vw;
-  border-radius: 1rem;
-  transition:
-    background-color 1s,
-    transform 0.3s ease;
+  align-items: flex-start;
+  gap: 1.4rem;
+  max-width: min(620px, 50vw);
 }
 
-.about-me:hover {
-  background-color: rgba(0, 0, 0, 0.3);
-  transform: scale(1.05);
+.about-lead {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.about-body {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 200;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.about-now,
+.about-off {
+  width: 100%;
+}
+
+.about-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.about-now ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-now li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-now strong {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.about-now li span {
+  font-size: 0.88rem;
+  font-weight: 200;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* The lead highlight gets a role/date line, a summary and a few points.
+   Selectors are doubled up (.about-now .x) to beat the plain .about-now li /
+   .about-now ul rules that would otherwise apply to the nested list too. */
+.about-now li.about-feature {
+  display: block;
+  padding: 1rem 0 1.1rem;
+}
+
+.about-feature-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.about-now .about-meta {
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.about-feature p {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 200;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.about-now .about-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  border-top: none;
+  list-style: disc;
+}
+
+.about-now .about-points li {
+  display: list-item;
+  padding: 0;
+  border-bottom: none;
+  font-size: 0.85rem;
+  font-weight: 200;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.about-now .about-points li::marker {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Title with its date underneath, description on the right */
+.about-item-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.about-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 300;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* hobbies with their own page get an arrow */
+a.about-chip::after {
+  content: "→";
+  transition: transform 0.25s ease;
+}
+
+a.about-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+a.about-chip:hover::after {
+  transform: translateX(3px);
+}
+
+.about-reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.about-reach p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Photo column: the stack plus a "tap to flip" counter underneath */
+.about-photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+  flex-shrink: 0;
+}
+
+.photo-stack-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.photo-stack-hint .count {
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ─── About Me: Photo Stack ─────────────────────────────── */
@@ -243,6 +437,17 @@ body {
   height: 68vh;
   width: min(380px, 48vw);
   flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 2rem;
+  outline: none;
+}
+
+.photo-stack:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.photo-stack:hover .photo-card[data-pos="0"] {
+  transform: translateY(-6px) rotate(-1.5deg);
 }
 
 .photo-card {
@@ -312,245 +517,691 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-
-/* ─── Projects Carousel ─────────────────────────────────── */
-.projects-header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  width: 90%;
-  padding-left: 1.5rem;
+  height: auto;
+  min-height: 100vh;
+  padding: 4rem 0;
   box-sizing: border-box;
-  margin-bottom: 2rem;
 }
 
-.projects-header .sectionTitle {
-  margin-right: auto;
-  padding-bottom: 0;
-}
-
-/* The window */
-.carousel-outer {
+/* ─── Some Things I Have Worked On: numbered index ────────────── */
+.build-list {
   width: 90%;
-  padding: 1.5rem 0 1.5rem 1.5rem;
-  overflow-x: scroll;
-  scrollbar-width: none;
-  cursor: grab;
-  user-select: none;
+  margin: 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  list-style: none;
 }
 
-.carousel-outer::-webkit-scrollbar {
-  display: none;
+.build-list li {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.carousel-outer.dragging {
-  cursor: grabbing;
-  scroll-behavior: auto;
+.build-list li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* The sliding strip */
-.carousel-track {
-  display: flex;
-  flex-direction: row;
+.build-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
+  align-items: center;
   gap: 1.5rem;
-}
-
-/* Individual cards */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  width: clamp(300px, 80vw, 573px);
-  min-width: unset;
-  max-width: unset;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 1.5rem;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-  position: relative;
-}
-
-.project-card:hover {
-  cursor: pointer;
-  transform: scale(1.01);
-}
-
-.card-status {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.25rem 0.7rem;
-  border-radius: 2rem;
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  z-index: 1;
-}
-
-.card-status.done     { background: rgba(34, 197, 94, 0.9);  color: #fff; }
-.card-status.wip      { background: rgba(234, 179, 8, 0.9);  color: #fff; }
-.card-status.shelved  { background: rgba(239, 68, 68, 0.9);  color: #fff; }
-
-.card-img {
-  width: 100%;
-  height: 40vh;
-  object-fit: cover;
-}
-
-.card-body {
-  padding: 1rem;
-}
-
-.card-title {
-  margin: 0 0 0.5rem;
-  font-size: clamp(0.875rem, 1.5vw, 1.25rem);
-  font-weight: 500;
-}
-
-.card-desc {
-  margin: 0 0 1rem;
-  font-size: clamp(0.6rem, 1.2vw, 0.875rem);
-  font-weight: 200;
-  line-height: 1.5;
-}
-
-.card-links {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.card-links a {
-  font-size: 0.75rem;
-  padding: 0.4rem 0.875rem;
-  border-radius: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 1.35rem 1rem;
   color: white;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   transition: background 0.3s ease;
 }
 
-.card-links a:hover {
-  background: rgba(255, 255, 255, 0.15);
+.build-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.build-num {
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s ease;
+}
+
+.build-row:hover .build-num {
+  color: white;
+}
+
+.build-thumb {
+  display: none; /* shown on touch screens instead of the floating preview */
+}
+
+.build-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.build-title,
+.build-tools {
+  transition: transform 0.35s ease;
+}
+
+.build-title {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.build-tools {
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.build-row:hover .build-title,
+.build-row:hover .build-tools {
+  transform: translateX(10px);
+}
+
+.build-types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.build-types span {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+
+.build-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.build-row .build-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6ee7a0;
+}
+
+.build-row .build-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.build-row .build-status.wip {
+  color: #fcd34d;
+}
+
+.build-arrow {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.build-row:hover .build-arrow {
+  color: white;
+  transform: rotate(45deg);
+}
+
+/* Cover that trails the cursor while hovering a row (built in home.js).
+   The outer box follows the mouse; the card inside fades/scales in. */
+.build-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 450;
+  pointer-events: none;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0);
+}
+
+.build-preview-card {
+  width: 300px;
+  aspect-ratio: 4 / 3;
+  margin-left: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.9rem;
+  background: #111;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(-50%) rotate(-3deg) scale(0.85);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.3s ease;
+}
+
+.build-preview.show .build-preview-card {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-3deg) scale(1);
+}
+
+.build-preview.flip .build-preview-card {
+  margin-left: -332px;
+}
+
+.build-preview-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Touch screens / narrow: thumbnail inline, no floating preview */
+@media (max-width: 800px), (hover: none) {
+  .build-row {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb main end"
+      "thumb types end";
+    gap: 0.4rem 1rem;
+    padding: 1rem 0.25rem;
+  }
+
+  .build-num,
+  .build-row .build-status {
+    display: none;
+  }
+
+  .build-thumb {
+    display: block;
+    grid-area: thumb;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 0.6rem;
+    object-fit: cover;
+  }
+
+  .build-main {
+    grid-area: main;
+  }
+
+  .build-types {
+    grid-area: types;
+    justify-content: flex-start;
+  }
+
+  .build-end {
+    grid-area: end;
+  }
+
+  .build-title {
+    font-size: 1.1rem;
+  }
+
+  .build-row:hover .build-title,
+  .build-row:hover .build-tools {
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .build-list {
+    width: 100%;
+    padding: 0 1.25rem;
+  }
 }
 
 /* ─── Section 4: Contact ───────────────────────────────── */
+/* Left: heading + quick facts over slowly turning orbit rings.
+   Right: the form on a glass card with a light that follows the cursor. */
 .section-4 {
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
   min-height: 100vh;
   height: auto;
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   box-sizing: border-box;
+  overflow: hidden; /* keeps the orbit rings from widening the page */
 }
 
-.contact-header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-}
-
-.contact-body {
-  display: flex;
-  justify-content: center;
-  width: 90%;
-  max-width: 960px;
-}
-
-/* ─── Contact Form ─── */
-.contact-form {
+  gap: clamp(2.5rem, 6vw, 6rem);
   width: 100%;
-  max-width: 640px;
+  max-width: 1100px;
+}
+
+.contact-info {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1rem;
+}
+
+.contact-info > :not(.contact-orbit) {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-lead {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.contact-facts {
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-facts dt {
+  align-self: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.contact-facts dd {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 300;
+}
+
+.contact-facts a {
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 0.2s ease;
+}
+
+.contact-facts a:hover {
+  border-color: white;
+}
+
+/* only the clock row wraps (time, then the offset); the status dot stays beside its text */
+#contact-clock {
+  flex-wrap: wrap;
+}
+
+.contact-clock-diff {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Orbit rings: three circles turning at different speeds, a dot on each */
+.contact-orbit {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 0;
+  width: min(560px, 120%);
+  aspect-ratio: 1;
+  transform: translate(-30%, -50%);
+  pointer-events: none;
+}
+
+.contact-orbit .ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  animation: contactOrbit linear infinite;
+}
+
+.contact-orbit .ring::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* margins are % of width, which equals height here (square box) */
+.contact-orbit .r1 {
+  width: 100%;
+  height: 100%;
+  margin: -50% 0 0 -50%;
+  animation-duration: 60s;
+}
+
+.contact-orbit .r2 {
+  width: 70%;
+  height: 70%;
+  margin: -35% 0 0 -35%;
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.contact-orbit .r3 {
+  width: 42%;
+  height: 42%;
+  margin: -21% 0 0 -21%;
+  animation-duration: 22s;
+}
+
+@keyframes contactOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The form card */
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.07), transparent 60%),
+    rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.contact-form[hidden] {
+  display: none;
 }
 
 .contact-form-row {
   display: flex;
-  gap: 0.875rem;
+  gap: 0.9rem;
 }
 
-.contact-form-row input {
+/* Fields with a label that slides up once there's focus or text */
+.field {
+  position: relative;
+  display: block;
   flex: 1;
   min-width: 0;
 }
 
-.contact-form input,
-.contact-form textarea {
+.field input,
+.field textarea {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: white;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
-  font-weight: 200;
+  padding: 1.35rem 1rem 0.55rem;
   box-sizing: border-box;
-  outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-  color: rgba(255, 255, 255, 0.35);
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 200px;
-}
-
-.contact-form button[type="submit"] {
-  align-self: center;
-  padding: 0.7rem 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 2rem;
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
   color: white;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 0.8rem;
+  font: 300 0.95rem "Bricolage Grotesque", sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+  min-height: 190px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.field span {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 0.9rem;
   font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.contact-form button[type="submit"]:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: scale(1.03);
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06);
 }
 
-.contact-form button[type="submit"]:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+.field input:focus + span,
+.field input:not(:placeholder-shown) + span,
+.field textarea:focus + span,
+.field textarea:not(:placeholder-shown) + span {
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-0.6rem) scale(0.75);
+}
+
+.contact-form-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 1.2em;
+}
+
+.contact-count {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+}
+
+.contact-count.near {
+  color: #fcd34d;
 }
 
 .form-status {
   font-size: 0.82rem;
   font-weight: 200;
-  min-height: 1.2em;
   letter-spacing: 0.02em;
 }
 
-.form-status.success { color: rgba(110, 240, 160, 0.9); }
-.form-status.error   { color: rgba(255, 110, 110, 0.9); }
+.form-status.error {
+  color: rgba(255, 110, 110, 0.9);
+}
+
+.contact-form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: 2rem;
+  background: white;
+  color: black;
+  font: 500 0.8rem "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+}
+
+.btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.contact-form button[type="submit"]:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.contact-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+  box-shadow: none;
+}
+
+.contact-form button.sending .btn-arrow {
+  animation: contactSending 0.8s ease-in-out infinite;
+}
+
+@keyframes contactSending {
+  50% {
+    opacity: 0.4;
+    transform: translateX(6px);
+  }
+}
+
+/* After sending: a checkmark that draws itself */
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 320px;
+  text-align: center;
+  animation: contactSentIn 0.5s ease both;
+}
+
+.contact-sent[hidden] {
+  display: none;
+}
+
+@keyframes contactSentIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.sent-check {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+}
+
+.sent-check circle,
+.sent-check path {
+  fill: none;
+  stroke: #6ee7a0;
+  animation: contactDraw 0.6s ease forwards;
+}
+
+.sent-check circle {
+  stroke-width: 2;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+}
+
+.sent-check path {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation-duration: 0.4s;
+  animation-delay: 0.5s;
+}
+
+@keyframes contactDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sent-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.sent-text {
+  margin: 0;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sent-again {
+  margin-top: 1rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2rem;
+  background: none;
+  color: white;
+  font: 300 0.75rem "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sent-again:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-orbit .ring {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .section-4 {
+    padding: 4rem 1.25rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .contact-orbit {
+    top: 25%;
+    width: 420px;
+    transform: translate(-35%, -50%);
+  }
+
+  .contact-facts > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+
+  .contact-form-row {
+    flex-direction: column;
+  }
+
+  .contact-form button[type="submit"] {
+    align-self: stretch;
+  }
+}
 
 /* ─── Typography ────────────────────────────────────────── */
 
@@ -597,8 +1248,12 @@ body {
     max-width: unset;
   }
 
-  .about-me .sectionFilling {
-    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  .about-now li {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photos {
+    gap: 2.25rem;
   }
 
   /* Photo stack on mobile */
@@ -617,24 +1272,6 @@ body {
     min-width: 90vw;
   }
 
-  .contact-body {
-    width: 90%;
-  }
-
-  .contact-form {
-    width: 100%;
-    max-width: unset;
-  }
-
-  .contact-form-row {
-    flex-direction: column;
-  }
-
-  /* Full-width submit button on mobile */
-  .contact-form button[type="submit"] {
-    align-self: stretch;
-    text-align: center;
-  }
 }
 
 /* Full width sidebar on small phones — show site name again */
@@ -675,112 +1312,96 @@ body {
   transform: none;
 }
 
-/* Re-declare hover transforms after reveal rules so they aren't overridden */
-.about-me:hover {
-  transform: scale(1.05);
-}
 
-.about-me-img:hover {
-  transform: scale(1.05);
-}
-
-/* ─── Floating Nav Button (all pages, desktop only) ─────── */
-.photo-fab-wrap {
+/* ─── Back to top (all pages) ─────────────────────────── */
+.to-top {
   position: fixed;
-  bottom: 2rem;
-  left: 2rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
   z-index: 500;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 0.5rem;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.photo-fab-wrap.visible {
-  opacity: 1;
-  pointer-events: all;
-  transform: translateY(0);
-}
-
-.photo-fab {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
-  flex-shrink: 0;
-}
-
-.photo-fab:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: scale(1.08);
-}
-
-.photo-fab-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  color: white;
+  cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
 }
 
-.photo-fab-menu.open {
+.to-top.visible {
   opacity: 1;
-  pointer-events: all;
-  transform: translateY(0);
+  pointer-events: auto;
+  transform: none;
 }
 
-.fab-link {
-  display: block;
-  padding: 0.4rem 1rem;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 2rem;
-  color: white;
-  text-decoration: none;
-  font-size: 0.72rem;
-  font-family: "Bricolage Grotesque", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 300;
-  white-space: nowrap;
-  transition: background 0.2s ease;
-  cursor: pointer;
-}
-
-.fab-link:hover {
+.to-top:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
-.fab-current {
-  opacity: 0.35;
-  pointer-events: none;
+.to-top:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* scroll-progress ring (filled in by app.js) */
+.to-top .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start at 12 o'clock */
+}
+
+.to-top .ring circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.to-top .ring .track {
+  stroke: rgba(255, 255, 255, 0.15);
+}
+
+.to-top .ring .progress {
+  stroke: white;
+  stroke-linecap: round;
+}
+
+.to-top .arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.to-top:hover .arrow {
+  transform: translateY(-3px);
 }
 
 @media (max-width: 800px) {
-  .photo-fab-wrap {
-    display: none;
+  .to-top {
+    right: 1rem;
+    bottom: 1rem;
+    width: 44px;
+    height: 44px;
   }
 }
 
 /* ─── Footer ────────────────────────────────────────────── */
 .site-footer {
   background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(5px);
   padding: 3rem 2rem 2rem;
 }
 
@@ -884,4 +1505,338 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ─── Home sections: shared header + Through the Lens mosaic ── */
+.section-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 4rem 0;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  width: 90%;
+  margin-bottom: 2rem;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.section-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2rem;
+  color: white;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.3s ease, gap 0.3s ease;
+}
+
+.section-cta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  gap: 0.7rem;
+}
+
+/* One big frame on the left, a 2x2 on the right */
+.home-photo-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(170px, 29vh, 320px));
+  gap: 0.75rem;
+  width: 90%;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.home-photo-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #111;
+  color: white;
+  text-decoration: none;
+}
+
+.home-photo-tile.big {
+  grid-row: span 2;
+}
+
+.home-photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.home-photo-tile:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.7);
+}
+
+.home-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 0.9rem 0.75rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.4;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.home-photo-tile:hover .home-photo-caption,
+.home-photo-tile:focus-visible .home-photo-caption {
+  transform: none;
+}
+
+.home-photo-caption em {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7cc4ff;
+}
+
+/* Last tile doubles as the "see everything" link */
+.home-photo-tile.more img {
+  filter: brightness(0.35) blur(2px);
+  transform: scale(1.08);
+}
+
+.home-photo-tile.more:hover img {
+  filter: brightness(0.5) blur(1px);
+  transform: scale(1.12);
+}
+
+.home-photo-more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.home-photo-more strong {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 800px) {
+  .section-photo {
+    min-height: auto;
+    padding: 4rem 0;
+  }
+
+  .home-section-header,
+  .home-photo-grid {
+    width: 100%;
+    padding: 0 1.25rem;
+  }
+
+  .home-photo-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+
+  .home-photo-tile {
+    aspect-ratio: 1;
+  }
+
+  .home-photo-tile.big {
+    grid-column: span 2;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* No hover on phones: keep the big frame's caption showing */
+  .home-photo-tile.big .home-photo-caption {
+    transform: none;
+  }
+}
+
+/* ─── Hobby pages (cooking + photography) ──────────────────
+   Each page sets its own accent on <body>:
+   --accent, --accent-rgb (for rgba), --accent-ink (text on an accent fill) */
+.page-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.page-stats span {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2rem;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.page-stats strong {
+  font-weight: 500;
+  color: white;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2rem;
+  background: transparent;
+  color: white;
+  font: 300 0.75rem "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip span {
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chip.active {
+  background: var(--accent, white);
+  border-color: var(--accent, white);
+  color: var(--accent-ink, black);
+  font-weight: 500;
+}
+
+.chip.active span {
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  /* one swipeable row instead of wrapping */
+  .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding: 0 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .chip-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Home list: thumbnail stand-in for projects without photos ── */
+.build-thumb-empty {
+  background-color: #0b0b0b;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+}
+
+/* ─── About: internship status + link to the lead project ── */
+.about-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: -0.4rem 0 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(110, 231, 160, 0.35);
+  border-radius: 2rem;
+  background: rgba(34, 197, 94, 0.08);
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-status::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7a0;
+  animation: aboutStatusPulse 2.2s ease-out infinite;
+}
+
+@keyframes aboutStatusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(110, 231, 160, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgba(110, 231, 160, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-status::before {
+    animation: none;
+  }
+}
+
+.about-feature-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.about-feature-link:hover {
+  text-decoration-color: white;
 }

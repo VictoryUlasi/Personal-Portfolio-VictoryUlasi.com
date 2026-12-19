@@ -1,155 +1,321 @@
-// Photos array — add filenames here as you add images
-// thumbs: shown in grid (lazy loaded, ~800px wide WebP)
-// full: shown in lightbox (~2400px wide WebP)
-const photos = [
-  { thumb: "images/photography/thumbs/IMG_2961.webp", full: "images/photography/full/IMG_2961.webp", alt: "Traffic signal on Main Street", caption: "Main St, 3100 block — Deep Ellum, Dallas" },
-  { thumb: "images/photography/thumbs/IMG_2962.webp", full: "images/photography/full/IMG_2962.webp", alt: "Sky Rocket Burger sign", caption: "Sky Rocket Burger against a wide-open sky — Deep Ellum" },
-  { thumb: "images/photography/thumbs/IMG_2968.webp", full: "images/photography/full/IMG_2968.webp", alt: "Deep Ellum neon sign", caption: "The Deep Ellum sign over The N9NES — Dallas" },
-  { thumb: "images/photography/thumbs/IMG_2972.webp", full: "images/photography/full/IMG_2972.webp", alt: "Ray Charles mural", caption: "Ray Charles mural, stars and keys — Deep Ellum" },
-  { thumb: "images/photography/thumbs/IMG_2980.webp", full: "images/photography/full/IMG_2980.webp", alt: "Sneakers on a power line", caption: "Shoefiti over Commerce St — Deep Ellum" },
-  { thumb: "images/photography/thumbs/IMG_2005.webp", full: "images/photography/full/IMG_2005.webp", alt: "Southwest 737 takeoff", caption: "Southwest B737 rotation off 31R — DAL" },
-  { thumb: "images/photography/thumbs/20260611_0022_01.webp", full: "images/photography/full/20260611_0022_01.webp", alt: "Flamingos", caption: "Flamingo flock at the Fort Worth Zoo — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2258.webp", full: "images/photography/full/IMG_2258.webp", alt: "UTA big chair", caption: "The big UTA chair — campus landmark, UT Arlington" },
-  { thumb: "images/photography/thumbs/IMG_1643.webp", full: "images/photography/full/IMG_1643.webp", alt: "Horsemint wildflowers", caption: "Horsemint wildflowers with a pollinator — Texas spring" },
-  { thumb: "images/photography/thumbs/IMG_2077.webp", full: "images/photography/full/IMG_2077.webp", alt: "JSX Freedom One", caption: "JSX Freedom One — patriotic livery, DAL" },
-  { thumb: "images/photography/thumbs/IMG_1855.webp", full: "images/photography/full/IMG_1855.webp", alt: "Blue-nose pitbull", caption: "Happy blue-nose pit at the park" },
-  { thumb: "images/photography/thumbs/20260611_0077_01.webp", full: "images/photography/full/20260611_0077_01.webp", alt: "Black jaguar", caption: "Black jaguar — those eyes don't miss anything — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_1635.webp", full: "images/photography/full/IMG_1635.webp", alt: "AT&T Stadium FIFA 2026", caption: "AT&T Stadium — FIFA World Cup 2026 — Arlington, TX" },
-  { thumb: "images/photography/thumbs/IMG_2129.webp", full: "images/photography/full/IMG_2129.webp", alt: "Embraer Phenom 300", caption: "Embraer Phenom 300 N344FX touchdown — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1693.webp", full: "images/photography/full/IMG_1693.webp", alt: "Egret in flight", caption: "Egret taking flight, reflected on still water" },
-  { thumb: "images/photography/thumbs/IMG_2322.webp", full: "images/photography/full/IMG_2322.webp", alt: "UTA neon sign", caption: "The Urban University — UTA neon sign" },
-  { thumb: "images/photography/thumbs/20260611_0035.webp", full: "images/photography/full/20260611_0035.webp", alt: "Mallard duck", caption: "Mallard duck at the water's edge — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2040.webp", full: "images/photography/full/IMG_2040.webp", alt: "Gulfstream panning shot", caption: "Gulfstream IV panning shot — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1769.webp", full: "images/photography/full/IMG_1769.webp", alt: "Guitar headstock", caption: "Orangewood acoustic — the other thing I build things with" },
-  { thumb: "images/photography/thumbs/20260611_0069.webp", full: "images/photography/full/20260611_0069.webp", alt: "Waterfall", caption: "Waterfall at the Fort Worth Zoo — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2169.webp", full: "images/photography/full/IMG_2169.webp", alt: "Southwest 737 touchdown", caption: "Southwest 737 MAX touching down — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1646.webp", full: "images/photography/full/IMG_1646.webp", alt: "Indian blanket wildflowers", caption: "Indian blanket wildflowers with a honeybee — Texas summer" },
-  { thumb: "images/photography/thumbs/IMG_2103.webp", full: "images/photography/full/IMG_2103.webp", alt: "Challenger 350 departure", caption: "Bombardier Challenger 350 N501FX rotating off 31R — DAL" },
-  { thumb: "images/photography/thumbs/20260611_0082.webp", full: "images/photography/full/20260611_0082.webp", alt: "Crowned eagle", caption: "Crowned eagle at the aviary — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2314.webp", full: "images/photography/full/IMG_2314.webp", alt: "Water wall fountain", caption: "Campus water wall at golden hour — UT Arlington" },
-  { thumb: "images/photography/thumbs/IMG_2167_01.webp", full: "images/photography/full/IMG_2167_01.webp", alt: "King Air nose closeup", caption: "Beechcraft King Air — up close on the nose" },
-  { thumb: "images/photography/thumbs/20260528_0031_02.webp", full: "images/photography/full/20260528_0031_02.webp", alt: "Trumpet vine blooming", caption: "Trumpet vine blooming through the canopy — May 2026" },
-  { thumb: "images/photography/thumbs/IMG_2029.webp", full: "images/photography/full/IMG_2029.webp", alt: "Navy P-8 Poseidon", caption: "US Navy P-8 Poseidon on the ramp — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1860.webp", full: "images/photography/full/IMG_1860.webp", alt: "Pitbull in grass", caption: "Living her best life — River Legacy Park" },
-  { thumb: "images/photography/thumbs/20260611_0057.webp", full: "images/photography/full/20260611_0057.webp", alt: "Rhino in water", caption: "Indian one-horned rhino cooling off — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2106.webp", full: "images/photography/full/IMG_2106.webp", alt: "Dassault Falcon 900", caption: "Dassault Falcon 900 rolling past Atlantic FBO — DAL" },
-  { thumb: "images/photography/thumbs/IMG_2299.webp", full: "images/photography/full/IMG_2299.webp", alt: "Horse sculpture UTA", caption: "Maverick horse sculpture — UTA campus" },
-  { thumb: "images/photography/thumbs/IMG_2184.webp", full: "images/photography/full/IMG_2184.webp", alt: "Bombardier Global", caption: "Bombardier Global taxiing under the tower — DAL" },
-  { thumb: "images/photography/thumbs/20260611_0074.webp", full: "images/photography/full/20260611_0074.webp", alt: "African wild dogs", caption: "African wild dogs resting in the shade — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2540_01.webp", full: "images/photography/full/IMG_2540_01.webp", alt: "Bridge at golden hour", caption: "Bridge at golden hour — Johnson Creek, Grand Prairie" },
-  { thumb: "images/photography/thumbs/IMG_2111.webp", full: "images/photography/full/IMG_2111.webp", alt: "Gulfstream G450", caption: "Gulfstream G450 N450FX on final — DAL" },
-  { thumb: "images/photography/thumbs/20260620_0006.webp", full: "images/photography/full/20260620_0006.webp", alt: "Grand Prairie Police", caption: "Grand Prairie Police outside the station — June 2026" },
-  { thumb: "images/photography/thumbs/20260611_0062.webp", full: "images/photography/full/20260611_0062.webp", alt: "Red-crowned crane", caption: "Red-crowned crane through the foliage — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_1959.webp", full: "images/photography/full/IMG_1959.webp", alt: "Gulfstream on final", caption: "Gulfstream GIV-SP on short final — DAL" },
-  { thumb: "images/photography/thumbs/IMG_2297_01.webp", full: "images/photography/full/IMG_2297_01.webp", alt: "Architect names tile wall", caption: "Architect names etched in tile — UTA Architecture building" },
-  { thumb: "images/photography/thumbs/IMG_1674.webp", full: "images/photography/full/IMG_1674.webp", alt: "Snowy egret", caption: "Snowy egret hunting along the stream" },
-  { thumb: "images/photography/thumbs/IMG_2114.webp", full: "images/photography/full/IMG_2114.webp", alt: "Cessna Citation CJ", caption: "Cessna Citation CJ on short final — DAL" },
-  { thumb: "images/photography/thumbs/20260620_0008.webp", full: "images/photography/full/20260620_0008.webp", alt: "American flag at night", caption: "Stars and stripes at night, Epic Waters Grand Prairie — June 2026" },
-  { thumb: "images/photography/thumbs/IMG_2587_02.webp", full: "images/photography/full/IMG_2587_02.webp", alt: "Jacket in a tree", caption: "Left in the tree — someone's hoodie, someone's story" },
-  { thumb: "images/photography/thumbs/IMG_2202.webp", full: "images/photography/full/IMG_2202.webp", alt: "Southwest America 250 livery", caption: "Southwest Airlines 'America 250' special livery — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1658.webp", full: "images/photography/full/IMG_1658.webp", alt: "Great blue heron", caption: "Great blue heron across the field" },
-  { thumb: "images/photography/thumbs/IMG_2155.webp", full: "images/photography/full/IMG_2155.webp", alt: "Falcon taxiing with Dallas skyline", caption: "Dassault Falcon taxiing with the Dallas skyline — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1618.webp", full: "images/photography/full/IMG_1618.webp", alt: "PBR Dallas", caption: "PBR Dallas and Blue Moon Tap Room, Globe Life Field district — Arlington" },
-  { thumb: "images/photography/thumbs/IMG_2065.webp", full: "images/photography/full/IMG_2065.webp", alt: "Dassault Falcon panning", caption: "Dassault Falcon 50 panning shot — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1721.webp", full: "images/photography/full/IMG_1721.webp", alt: "Great-tailed grackle", caption: "Great-tailed grackle — the unofficial bird of Texas" },
-  { thumb: "images/photography/thumbs/IMG_2160.webp", full: "images/photography/full/IMG_2160.webp", alt: "Beechcraft King Air 350", caption: "Beechcraft King Air 350 taxiing — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1633.webp", full: "images/photography/full/IMG_1633.webp", alt: "AT&T Stadium through flowers", caption: "AT&T Stadium through the crepe myrtles — FIFA World Cup 2026 branding already up" },
-  { thumb: "images/photography/thumbs/IMG_2089.webp", full: "images/photography/full/IMG_2089.webp", alt: "Challenger 350 taxiing", caption: "Bombardier Challenger 350 taxiing past the tower — DAL" },
-  { thumb: "images/photography/thumbs/IMG_1776_01.webp", full: "images/photography/full/IMG_1776_01.webp", alt: "Turtle on a log", caption: "Pond slider basking on a log — River Legacy Park" },
-  { thumb: "images/photography/thumbs/IMG_2001.webp", full: "images/photography/full/IMG_2001.webp", alt: "Jet climbing out", caption: "N738N climbing out over Love Field" },
-  { thumb: "images/photography/thumbs/IMG_1917_01.webp", full: "images/photography/full/IMG_1917_01.webp", alt: "Runway approach lights", caption: "Runway approach lighting system — Corsicana Municipal Airport" },
-  { thumb: "images/photography/thumbs/IMG_2000.webp", full: "images/photography/full/IMG_2000.webp", alt: "Citation departing", caption: "N738N departing off 31R — DAL" },
-  { thumb: "images/photography/thumbs/20260528_0081_02.webp", full: "images/photography/full/20260528_0081_02.webp", alt: "Desert hillside town", caption: "Rooftops and desert hillside — May 2026" },
-  { thumb: "images/photography/thumbs/IMG_1626.webp", full: "images/photography/full/IMG_1626.webp", alt: "Crepe myrtle in bloom", caption: "Crepe myrtle in bloom outside the Engineering building — UTA" },
-  { thumb: "images/photography/thumbs/IMG_2145.webp", full: "images/photography/full/IMG_2145.webp", alt: "Gulfstream G500", caption: "Gulfstream G500 N963U touching down — DAL" },
-  { thumb: "images/photography/thumbs/IMG_2168.webp", full: "images/photography/full/IMG_2168.webp", alt: "King Air 200", caption: "King Air 200 — different angle, same aircraft" },
-  { thumb: "images/photography/thumbs/IMG_2223.webp", full: "images/photography/full/IMG_2223.webp", alt: "Embraer Praetor 600", caption: "Embraer Praetor 600 in custom gold livery N1Y — DAL" },
-];
+// ─── Photography Page ─────────────────────────────────────
+// Hero slideshow, subject filters, masonry grid and lightbox.
+// The photos themselves live in Script/photos.js.
+(() => {
+  const grid = document.getElementById("photo-grid");
+  if (!grid) return;
 
-// ─── Build Grid ───────────────────────────────────────────
-// Items are handed out round-robin across N columns (item 0 -> col 0,
-// item 1 -> col 1, ...) so newer entries at the front of the array
-// flow left-to-right across the top instead of stacking down one column.
-const grid = document.getElementById("photo-grid");
-const mobileQuery = window.matchMedia("(max-width: 600px)");
-let builtColumnCount = null;
+  const SUBJECT_ORDER = ["Aviation", "Animals", "Nature", "Campus", "City", "Everyday"];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function buildGrid() {
-  const columnCount = mobileQuery.matches ? 2 : 3;
-  if (columnCount === builtColumnCount) return;
-  builtColumnCount = columnCount;
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  // "images/photography/thumbs/IMG_2005.webp" -> "IMG_2005" (used in ?photo= links)
+  const idOf = (photo) => photo.thumb.split("/").pop().replace(/\.[^.]+$/, "");
 
-  grid.innerHTML = "";
+  const rank = (s) => {
+    const i = SUBJECT_ORDER.indexOf(s);
+    return i === -1 ? SUBJECT_ORDER.length : i;
+  };
+  const subjects = [...new Set(photos.map((p) => p.category).filter(Boolean))].sort(
+    (a, b) => rank(a) - rank(b) || a.localeCompare(b),
+  );
 
-  if (photos.length === 0) {
-    grid.innerHTML = `<p style="color:rgba(255,255,255,0.5);text-align:center;padding:4rem 0">Photos coming soon.</p>`;
-    return;
+  // What the grid + lightbox are showing right now (filtered / shuffled)
+  const state = { cat: "All", list: photos.slice() };
+
+  // ─── Stats ──────────────────────────────────────────────
+  const aviation = photos.filter((p) => p.category === "Aviation").length;
+  document.getElementById("photo-stats").innerHTML = [
+    `<span><strong>${photos.length}</strong> photos</span>`,
+    subjects.length ? `<span><strong>${subjects.length}</strong> subjects</span>` : "",
+    aviation ? `<span><strong>${aviation}</strong> aviation shots</span>` : "",
+  ].join("");
+
+  // ─── Hero slideshow ─────────────────────────────────────
+  const heroSlidesEl = document.getElementById("photo-hero-slides");
+  const heroCaption = document.getElementById("photo-hero-caption");
+  const heroCaptionText = heroCaption.querySelector(".photo-hero-caption-text");
+  const featured = photos.filter((p) => p.featured);
+  const heroPhotos = featured.length ? featured : photos.slice(0, 5);
+  heroSlidesEl.innerHTML = heroPhotos.map(() => `<div class="photo-hero-slide"></div>`).join("");
+  const slides = [...heroSlidesEl.children];
+  let heroIndex = -1;
+
+  function showSlide(n) {
+    const photo = heroPhotos[n];
+    const slide = slides[n];
+    if (!photo) return;
+
+    const reveal = () => {
+      slides.forEach((s) => {
+        if (s === slide || !s.classList.contains("active")) return;
+        s.classList.remove("active");
+        // keep zooming while it fades out, then reset
+        setTimeout(() => {
+          if (!s.classList.contains("active")) s.classList.remove("zoom");
+        }, 1800);
+      });
+      slide.classList.remove("zoom");
+      void slide.offsetWidth; // restart the zoom animation
+      slide.classList.add("active");
+      if (!reduceMotion) slide.classList.add("zoom");
+      heroIndex = n;
+
+      heroCaption.classList.add("fade");
+      setTimeout(() => {
+        heroCaptionText.textContent = photo.caption || photo.alt || "";
+        heroCaption.classList.remove("fade");
+      }, 300);
+
+      // warm up the next one so the crossfade doesn't wait on the network
+      const next = heroPhotos[(n + 1) % heroPhotos.length];
+      if (next && next !== photo) new Image().src = next.full;
+    };
+
+    if (slide.dataset.ready) return reveal();
+    const img = new Image();
+    img.onload = img.onerror = () => {
+      slide.style.backgroundImage = `url("${photo.full}")`;
+      slide.dataset.ready = "1";
+      reveal();
+    };
+    img.src = photo.full;
   }
 
-  const columns = [];
-  for (let c = 0; c < columnCount; c++) {
-    const col = document.createElement("div");
-    col.className = "photo-grid-col";
-    grid.appendChild(col);
-    columns.push(col);
+  if (heroPhotos.length) {
+    showSlide(0);
+    if (heroPhotos.length > 1) {
+      setInterval(() => {
+        if (!document.hidden) showSlide((heroIndex + 1) % heroPhotos.length);
+      }, 6500);
+    }
+    heroCaption.addEventListener("click", () => {
+      if (heroIndex !== -1) openById(idOf(heroPhotos[heroIndex]));
+    });
+  } else {
+    heroCaption.hidden = true;
   }
 
-  photos.forEach((photo, i) => {
-    const item = document.createElement("div");
-    item.className = "photo-grid-item";
-    item.innerHTML = `
-      <img src="${photo.thumb}" alt="${photo.alt}" loading="lazy" />
-      ${photo.caption ? `<div class="photo-caption">${photo.caption}</div>` : ""}
-    `;
-    item.addEventListener("click", () => openLightbox(i));
-    columns[i % columnCount].appendChild(item);
+  // ─── Subject filters + shuffle ──────────────────────────
+  const chipsEl = document.getElementById("photo-chips");
+
+  function renderChips() {
+    chipsEl.innerHTML = ["All", ...subjects]
+      .map((c) => {
+        const count = c === "All" ? photos.length : photos.filter((p) => p.category === c).length;
+        const active = state.cat === c;
+        return `<button class="chip${active ? " active" : ""}" data-cat="${esc(c)}" aria-pressed="${active}">${esc(c)}<span>${count}</span></button>`;
+      })
+      .join("");
+  }
+
+  function setCategory(cat) {
+    state.cat = cat;
+    state.list = cat === "All" ? photos.slice() : photos.filter((p) => p.category === cat);
+    renderChips();
+  }
+
+  if (subjects.length > 1) {
+    renderChips();
+    chipsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip || chip.dataset.cat === state.cat) return;
+      setCategory(chip.dataset.cat);
+      rebuildGrid();
+    });
+  } else {
+    chipsEl.hidden = true;
+  }
+
+  document.getElementById("photo-shuffle").addEventListener("click", () => {
+    const list = state.list;
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    rebuildGrid();
   });
-}
 
-buildGrid();
-mobileQuery.addEventListener("change", buildGrid);
+  // ─── Masonry grid ───────────────────────────────────────
+  // Items are handed out round-robin across N columns (item 0 -> col 0,
+  // item 1 -> col 1, ...) so newer entries at the front of the array
+  // flow left-to-right across the top instead of stacking down one column.
+  const mobileQuery = window.matchMedia("(max-width: 600px)");
+  let builtColumnCount = null;
 
-// ─── Lightbox ─────────────────────────────────────────────
-let currentIndex = 0;
-const lightbox = document.getElementById("photo-lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxCounter = document.getElementById("lightbox-counter");
-const lightboxCaptionText = document.getElementById("lightbox-caption-text");
+  function buildGrid(force = false) {
+    const columnCount = mobileQuery.matches ? 2 : 3;
+    if (!force && columnCount === builtColumnCount) return;
+    builtColumnCount = columnCount;
 
-function openLightbox(index) {
-  currentIndex = index;
-  updateLightbox();
-  lightbox.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
+    grid.innerHTML = "";
+    if (!state.list.length) {
+      grid.innerHTML = `<p class="photo-empty">Photos coming soon.</p>`;
+      return;
+    }
 
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  document.body.style.overflow = "";
-}
+    const columns = [];
+    for (let c = 0; c < columnCount; c++) {
+      const col = document.createElement("div");
+      col.className = "photo-grid-col";
+      grid.appendChild(col);
+      columns.push(col);
+    }
 
-function updateLightbox() {
-  const photo = photos[currentIndex];
-  lightboxImg.src = photo.full;
-  lightboxImg.alt = photo.alt;
-  lightboxCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
-  lightboxCaptionText.textContent = photo.caption || "";
-}
+    state.list.forEach((photo, i) => {
+      const item = document.createElement("div");
+      item.className = "photo-grid-item";
+      item.tabIndex = 0;
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-label", `Open photo: ${photo.alt || photo.caption || ""}`);
+      // stagger only the first screenful; later ones fade in as you scroll
+      item.style.setProperty("--d", `${i < 15 ? i * 45 : 0}ms`);
+      item.innerHTML = `
+        <img src="${esc(photo.thumb)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async" />
+        ${photo.category ? `<span class="photo-tag">${esc(photo.category)}</span>` : ""}
+        ${photo.caption ? `<div class="photo-caption">${esc(photo.caption)}</div>` : ""}
+      `;
 
-function lightboxPrev() {
-  currentIndex = (currentIndex - 1 + photos.length) % photos.length;
-  updateLightbox();
-}
+      const img = item.querySelector("img");
+      const loaded = () => {
+        item.classList.add("loaded");
+        // drop the stagger once it has played so hover isn't delayed
+        setTimeout(() => item.style.setProperty("--d", "0s"), 1400);
+      };
+      if (img.complete && img.naturalWidth) loaded();
+      else {
+        img.addEventListener("load", loaded, { once: true });
+        img.addEventListener("error", loaded, { once: true });
+      }
 
-function lightboxNext() {
-  currentIndex = (currentIndex + 1) % photos.length;
-  updateLightbox();
-}
+      item.addEventListener("click", () => openLightbox(i));
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(i);
+        }
+      });
+      columns[i % columnCount].appendChild(item);
+    });
+  }
 
-// ─── Keyboard navigation ──────────────────────────────────
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "ArrowLeft") lightboxPrev();
-  if (e.key === "ArrowRight") lightboxNext();
-  if (e.key === "Escape") closeLightbox();
-});
+  function rebuildGrid() {
+    grid.classList.add("switching");
+    setTimeout(() => {
+      buildGrid(true);
+      grid.classList.remove("switching");
+    }, 200);
+  }
+
+  buildGrid();
+  mobileQuery.addEventListener("change", () => buildGrid());
+
+  // ─── Lightbox ───────────────────────────────────────────
+  const lightbox = document.getElementById("photo-lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCaption = document.getElementById("lightbox-caption-text");
+  const lbCounter = document.getElementById("lightbox-counter");
+  const lbTag = document.getElementById("lightbox-tag");
+  const lbLink = document.getElementById("lightbox-link");
+  const lbLinkText = lbLink.querySelector(".lightbox-link-text");
+  let current = 0;
+
+  lbImg.addEventListener("load", () => lbImg.classList.remove("loading"));
+
+  function photoUrl(photo) {
+    return `${window.location.pathname}?photo=${encodeURIComponent(idOf(photo))}`;
+  }
+
+  function renderLightbox() {
+    const photo = state.list[current];
+    lbImg.classList.add("loading");
+    lbImg.src = photo.full;
+    lbImg.alt = photo.alt || "";
+    if (lbImg.complete && lbImg.naturalWidth) lbImg.classList.remove("loading");
+
+    lbCaption.textContent = photo.caption || photo.alt || "";
+    lbTag.textContent = photo.category || "";
+    lbTag.hidden = !photo.category;
+    lbCounter.textContent = `${current + 1} / ${state.list.length}`;
+    lbLinkText.textContent = "Copy link";
+
+    // preload neighbours so arrowing through feels instant
+    [-1, 1].forEach((d) => {
+      const n = state.list[(current + d + state.list.length) % state.list.length];
+      if (n) new Image().src = n.full;
+    });
+
+    // the address bar always holds a link to the photo on screen
+    history.replaceState(null, "", photoUrl(photo));
+  }
+
+  function openLightbox(index) {
+    current = index;
+    renderLightbox();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+    history.replaceState(null, "", window.location.pathname);
+  }
+
+  function step(delta) {
+    current = (current + delta + state.list.length) % state.list.length;
+    renderLightbox();
+  }
+
+  function openById(id) {
+    let i = state.list.findIndex((p) => idOf(p) === id);
+    if (i === -1 && state.cat !== "All") {
+      setCategory("All");
+      buildGrid(true);
+      i = state.list.findIndex((p) => idOf(p) === id);
+    }
+    if (i !== -1) openLightbox(i);
+  }
+
+  lbLink.addEventListener("click", async () => {
+    const url = window.location.origin + photoUrl(state.list[current]);
+    try {
+      await navigator.clipboard.writeText(url);
+      lbLinkText.textContent = "Copied!";
+    } catch {
+      lbLinkText.textContent = "Copy failed";
+    }
+    clearTimeout(lbLink.resetTimer);
+    lbLink.resetTimer = setTimeout(() => (lbLinkText.textContent = "Copy link"), 1800);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // Swipe left/right on touch screens
+  let touchStartX = null;
+  lightbox.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+
+  // Inline onclick handlers in photography.html
+  window.closeLightbox = closeLightbox;
+  window.lightboxPrev = () => step(-1);
+  window.lightboxNext = () => step(1);
+
+  // Deep link: photography.html?photo=IMG_2005 opens straight to that photo
+  const wanted = new URLSearchParams(window.location.search).get("photo");
+  if (wanted) openById(wanted);
+})();

@@ -12,7 +12,7 @@
     <!-- Open Graph / social preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://victoryulasi.com/project.html" />
-    <meta property="og:title" content="Some Things I've Built | Victory Ulasi" />
+    <meta property="og:title" content="Some Things I Have Worked On | Victory Ulasi" />
     <meta
       property="og:description"
       content="Hardware and software projects by Victory Ulasi — drone builds, a MATLAB beam solver, a motor thrust stand, and more."
@@ -28,17 +28,18 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles/general.css" />
-    <link rel="stylesheet" href="styles/header.css" />
+    <!-- Styles (photography.css supplies the lightbox) -->
+    <link rel="stylesheet" href="styles/general.css?v=5" />
+    <link rel="stylesheet" href="styles/header.css?v=2" />
     <link rel="stylesheet" href="styles/sidebar.css" />
-    <link rel="stylesheet" href="styles/project.css" />
+    <link rel="stylesheet" href="styles/photography.css?v=4" />
+    <link rel="stylesheet" href="styles/project.css?v=8" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Permanent+Marker&family=Roboto:ital,wght@0,100..900;1,100..900&family=Story+Script&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@400;500&family=Permanent+Marker&family=Roboto:ital,wght@0,100..900;1,100..900&family=Story+Script&display=swap"
       rel="stylesheet"
     />
 
@@ -48,22 +49,18 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back,chevron_left,chevron_right,close,menu"
     />
   </head>
-  <body>
+  <body class="builds-body">
     <!-- Desktop Nav -->
     <nav class="headerBar">
       <ul>
         <li><a href="index.html">Victory Ulasi</a></li>
         <li class="hideonmobile"><a href="index.html#about-sect">About</a></li>
-        <li class="hideonmobile">
-          <a href="index.html#project-sect">Projects</a>
-        </li>
+        <li class="hideonmobile"><a href="projects.html">Projects</a></li>
         <li class="hideonmobile"><a href="photography.html">Photography</a></li>
         <li class="hideonmobile">
           <a href="files/Victory_Ulasi_Resume.pdf" target="_blank">Resume</a>
         </li>
-        <li class="hideonmobile">
-          <a href="index.html#contact-sect">Contact</a>
-        </li>
+        <li class="hideonmobile"><a href="index.html#contact-sect">Contact</a></li>
         <li onclick="showSidebar()" class="menu-icon">
           <a href="#"><span class="material-symbols-outlined">menu</span></a>
         </li>
@@ -79,111 +76,114 @@
             <span class="material-symbols-outlined">close</span>
           </div>
         </li>
-        <li>
-          <a onclick="hideSidebar()" href="index.html#about-sect">About Me</a>
-        </li>
-        <li>
-          <a onclick="hideSidebar()" href="index.html#project-sect">Projects</a>
-        </li>
+        <li><a onclick="hideSidebar()" href="index.html#about-sect">About Me</a></li>
+        <li><a onclick="hideSidebar()" href="projects.html">Projects</a></li>
         <li><a onclick="hideSidebar()" href="photography.html">Photography</a></li>
         <li>
-          <a
-            onclick="hideSidebar()"
-            href="files/Victory_Ulasi_Resume.pdf"
-            target="_blank"
-            >Resume</a
-          >
+          <a onclick="hideSidebar()" href="files/Victory_Ulasi_Resume.pdf" target="_blank">Resume</a>
         </li>
-        <li>
-          <a onclick="hideSidebar()" href="index.html#contact-sect">Contact</a>
-        </li>
+        <li><a onclick="hideSidebar()" href="index.html#contact-sect">Contact</a></li>
       </ul>
     </nav>
 
-    <!-- Title Section -->
-    <section class="proj-title-sect">
-      <a href="index.html#project-sect" class="back-btn">
-        <span class="material-symbols-outlined">arrow_back</span> Back
-      </a>
-      <h1 class="sectionTitle" id="project-title"></h1>
-    </section>
+    <!-- Page Content (filled in by Script/project.js) -->
+    <main class="build-page">
+      <section class="build-hero">
+        <div class="build-hero-text">
+          <a href="projects.html" class="build-back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> All projects
+          </a>
+          <p class="build-kicker" id="build-kicker"></p>
+          <h1 class="build-title" id="build-title"></h1>
+          <p class="build-summary" id="build-summary"></p>
+          <div class="build-actions" id="build-actions"></div>
+        </div>
+        <figure class="build-hero-figure" id="build-hero-figure"></figure>
+      </section>
 
-    <!-- Content Section -->
-    <section class="proj-content-sect">
-      <div class="project-main">
-        <!-- Links -->
-        <div id="project-links"></div>
+      <div class="build-wrap">
+        <div class="build-stats" id="build-stats" aria-label="By the numbers"></div>
 
-        <!-- Gallery -->
-        <div class="project-gallery-section">
-          <div class="project-gallery" id="project-gallery"></div>
-          <div class="project-enlarged">
-            <img id="enlarged-img" src="" alt="" onclick="openImgOverlay()" />
+        <div class="build-layout">
+          <article class="build-article">
+            <section class="build-block" id="block-overview">
+              <h2 class="build-h2"><span class="n"></span>Overview</h2>
+              <p id="build-description"></p>
+            </section>
+            <section class="build-block" id="block-challenges">
+              <h2 class="build-h2"><span class="n"></span>Challenges</h2>
+              <p id="build-challenges"></p>
+            </section>
+            <section class="build-block" id="block-results">
+              <h2 class="build-h2"><span class="n"></span>Results</h2>
+              <p id="build-results"></p>
+            </section>
+          </article>
+
+          <aside class="build-spec" aria-label="Project details">
+            <div class="spec-title">Spec sheet</div>
+            <dl id="build-spec"></dl>
+          </aside>
+        </div>
+
+        <section class="build-section" id="block-video">
+          <h2 class="build-h2"><span class="n"></span><span id="video-heading">Video</span></h2>
+          <div class="build-media-row" id="build-media-row">
+            <div class="build-video-col" id="build-video-col">
+              <div class="build-video" id="build-video"></div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Info -->
-        <div class="project-info">
-          <p class="project-tools" id="project-tools"></p>
-          <p class="project-desc" id="project-desc"></p>
-          <p class="project-challenges" id="project-challenges"></p>
-          <p class="project-results" id="project-results"></p>
-        </div>
+        <section class="build-section" id="block-gallery">
+          <h2 class="build-h2"><span class="n"></span>Gallery <em id="gallery-count"></em></h2>
+          <div class="build-gallery" id="build-gallery"></div>
+        </section>
 
-        <!-- Media + Links -->
-        <div class="project-media" id="project-media"></div>
+        <section class="build-section" id="block-drawings">
+          <h2 class="build-h2"><span class="n"></span>Engineering drawings <em id="drawings-count"></em></h2>
+          <div class="build-drawings" id="build-drawings"></div>
+        </section>
+
+        <nav class="build-pager" id="build-pager" aria-label="More projects"></nav>
       </div>
-    </section>
+    </main>
 
-    <!-- Fullscreen Image Overlay -->
-    <div class="img-overlay" id="img-overlay" onclick="closeImgOverlay()">
-      <button
-        class="overlay-close"
-        onclick="
-          closeImgOverlay();
-          event.stopPropagation();
-        "
-      >
-        <span class="material-symbols-outlined">close</span>
+    <!-- Lightbox -->
+    <div class="photo-lightbox" id="photo-lightbox" onclick="closeLightbox()">
+      <button class="lightbox-close" onclick="closeLightbox(); event.stopPropagation()" aria-label="Close">
+        <span class="material-symbols-outlined" style="font-size:2rem">close</span>
       </button>
-      <button
-        class="overlay-btn overlay-prev"
-        onclick="
-          overlayPrev();
-          event.stopPropagation();
-        "
-      >
-        <span class="material-symbols-outlined">chevron_left</span>
+      <button class="lightbox-btn lightbox-prev" onclick="lightboxPrev(); event.stopPropagation()" aria-label="Previous image">
+        <span class="material-symbols-outlined" style="font-size:2.5rem">chevron_left</span>
       </button>
-      <img id="img-overlay-img" src="" alt="" />
-      <button
-        class="overlay-btn overlay-next"
-        onclick="
-          overlayNext();
-          event.stopPropagation();
-        "
-      >
-        <span class="material-symbols-outlined">chevron_right</span>
+      <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <button class="lightbox-btn lightbox-next" onclick="lightboxNext(); event.stopPropagation()" aria-label="Next image">
+        <span class="material-symbols-outlined" style="font-size:2.5rem">chevron_right</span>
       </button>
+      <div class="lightbox-caption-bar" onclick="event.stopPropagation()">
+        <span class="lightbox-caption-text" id="lightbox-caption-text"></span>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+      </div>
     </div>
 
-    <!-- Floating Nav — desktop only, appears on scroll -->
-    <div class="photo-fab-wrap" id="photo-fab-wrap">
-      <div class="photo-fab-menu" id="photo-fab-menu">
-        <a href="index.html" class="fab-link">Home</a>
-        <a href="index.html#about-sect" class="fab-link">About</a>
-        <a href="index.html#project-sect" class="fab-link">Projects</a>
-        <a href="photography.html" class="fab-link">Photography</a>
-        <a href="files/Victory_Ulasi_Resume.pdf" target="_blank" class="fab-link">Resume</a>
-        <a href="index.html#contact-sect" class="fab-link">Contact</a>
-      </div>
-      <button class="photo-fab" id="photo-fab" onclick="toggleFabMenu()">
-        <span class="material-symbols-outlined" id="fab-icon">menu</span>
-      </button>
-    </div>
+    <!-- Back to top: appears after scrolling, ring shows how far down the page you are -->
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+      <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="track" cx="24" cy="24" r="22" />
+        <circle class="progress" cx="24" cy="24" r="22" />
+      </svg>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
 
     <div id="page-transition"></div>
-    <script src="Script/app.js"></script>
-    <script src="Script/project.js"></script>
+    <script src="Script/app.js?v=6"></script>
+    <script src="Script/projects.js?v=24"></script>
+    <script src="Script/data-chart.js?v=4"></script>
+    <script src="Script/project.js?v=8"></script>
   </body>
 </html>

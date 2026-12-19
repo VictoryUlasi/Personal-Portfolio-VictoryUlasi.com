@@ -2,7 +2,7 @@
 
 Live at **[victoryulasi.com](https://victoryulasi.com)**
 
-Personal portfolio site for Victory Ulasi, Aerospace Engineering student at UT Arlington, Private Pilot, and Maker/Hobbyist. Built from scratch with vanilla HTML, CSS, and JavaScript — no frameworks.
+Personal portfolio site for Victory Ulasi, Aerospace Engineering student at UT Arlington. Built from scratch with vanilla HTML, CSS, and JavaScript — no frameworks.
 
 ---
 
@@ -75,7 +75,7 @@ npx serve .
 - **LinkedIn** — [linkedin.com/in/victoryulasi](https://www.linkedin.com/in/victoryulasi/)
 - **GitHub** — [github.com/VictoryUlasi](https://github.com/VictoryUlasi)
 - **YouTube** — [@VictoryUUlasi](https://www.youtube.com/@VictoryUUlasi)
-- **Instagram** — [@uuvictory](https://www.instagram.com/uuvictory/)
+- **Instagram** — [@victoryulasi](https://www.instagram.com/victoryulasi/)
 
 ---
 

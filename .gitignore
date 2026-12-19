@@ -1,3 +1,15 @@
 memory/
 .claude/
 .vscode/
+
+
+# Cooking section: shelved for now (kept locally, not published).
+# To bring it back, delete this block and re-add the Cooking nav links.
+cooking.html
+recipe.html
+cooking/
+Script/cooking.js
+Script/kitchen.js
+Script/recipe.js
+Script/recipes.js
+styles/cooking.css
