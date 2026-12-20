@@ -158,6 +158,7 @@
 
   // ─── Video (thumbnail first, real player only on click) ──
   if (videoId) {
+    if (p.videoTitle) $("video-heading").textContent = p.videoTitle;
     const wrapper = $("build-video");
     // Shorts are 9:16; the poster's black side bars get cropped off by background-size: cover
     wrapper.classList.toggle("vertical", videoVertical);
@@ -203,7 +204,7 @@
     panel.className = "build-data";
     $("build-media-row").appendChild(panel);
     $("build-media-row").classList.add("has-data", videoId && !videoVertical ? "stacked" : "side");
-    $("video-heading").textContent = videoId ? "Video & test data" : "Test data";
+    $("video-heading").textContent = videoId ? `${p.videoTitle || "Video"} & test data` : "Test data";
     window.renderDataPanel(panel, p.data);
   } else if (!videoId) {
     $("block-video").remove();

@@ -28,6 +28,7 @@
 //               limit: { value, label } }] }
 //   video       any YouTube link (watch, youtu.be, embed or /shorts/ — Shorts get a
 //               vertical player); youtube / github / live   plain links
+//   videoTitle  optional heading for the video section (default "Video")
 //   githubLabel optional button text for github (default "GitHub")
 //   links       optional extra links: [{ label, href }]
 //   download    optional file to download: { label, href, size }
@@ -108,7 +109,8 @@ const projects = [
         text: "The most rewarding part was learning how a mission takes shape long before any hardware exists, and doing it alongside 13 people from disciplines I had never worked with.",
       },
     ],
-    video: "",
+    video: "https://youtu.be/4kSwdLCb5do",
+    videoTitle: "PDR presentation",
     youtube: "",
     github: "",
     live: "",
