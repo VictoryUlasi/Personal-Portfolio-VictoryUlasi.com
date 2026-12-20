@@ -10,7 +10,7 @@
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
 
-  const TYPE_ORDER = ["Design", "Hardware", "Embedded", "Software"];
+  const TYPE_ORDER = ["Design", "Systems Engineering", "Hardware", "Embedded", "Software"];
   const rank = (t) => {
     const i = TYPE_ORDER.indexOf(t);
     return i === -1 ? TYPE_ORDER.length : i;

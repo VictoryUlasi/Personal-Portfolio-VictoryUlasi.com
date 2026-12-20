@@ -8,7 +8,8 @@
 //
 //   slug        URL id (lowercase, dashes, unique)
 //   status      "Done" | "WIP"
-//   types       any of "Design", "Hardware", "Embedded", "Software" (filter buttons on projects.html)
+//   types       e.g. "Design", "Systems Engineering", "Hardware", "Embedded", "Software"
+//               (filter buttons on projects.html come from whatever is used)
 //   role / period / team   optional lines in the spec sheet
 //   summary     short blurb for cards and the list on the home page
 //   cover       image used on cards/hero (defaults to images[0])
@@ -37,7 +38,7 @@ const projects = [
     slug: "nasa-lspace",
     title: "NASA L’SPACE Mission Concept Academy",
     status: "Done",
-    types: ["Design"],
+    types: ["Design", "Systems Engineering"],
     role: "Mechanical Engineer",
     period: "Sep – Dec 2026",
     team: "14 people",
